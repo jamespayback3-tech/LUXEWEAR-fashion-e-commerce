@@ -1,1 +1,379 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>LUXEWEAR | Premium Fashion</title>
+  <meta name="description" content="Discover premium fashion, modern streetwear, and timeless style at LUXEWEAR.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Announcement -->
+  <div class="announcement-bar">
+    <p>WELCOME TO LUXEWEAR — PREMIUM STYLE, EVERY DAY</p>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-container">
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+        ☰
+      </button>
+
+      <a href="index.html" class="logo">
+        LUXE<span>WEAR</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#categories">Collections</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="login.html" class="header-icon" title="Account">
+          ♙
+        </a>
+
+        <a href="orders.html" class="header-icon orders-link" title="My Orders">
+          ♧
+        </a>
+
+        <button class="cart-button" id="cartButton" aria-label="Open cart">
+          🛍 <span id="cartCount">0</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <p class="hero-eyebrow">THE NEW COLLECTION</p>
+
+        <h1>Style that speaks.<br>
+          <span>Luxury that lasts.</span>
+        </h1>
+
+        <p class="hero-description">
+          Discover premium clothing designed for confidence,
+          individuality, and timeless style.
+        </p>
+
+        <a href="#shop" class="gold-button">
+          SHOP COLLECTION <span>→</span>
+        </a>
+      </div>
+
+      <div class="hero-bottom-text">
+        <span>PREMIUM FASHION</span>
+        <span>EST. 2026</span>
+      </div>
+    </section>
+
+    <!-- Benefits -->
+    <section class="benefits-section">
+      <div class="benefit">
+        <span class="benefit-icon">✦</span>
+        <div>
+          <h3>Premium Quality</h3>
+          <p>Carefully selected fashion</p>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon">◇</span>
+        <div>
+          <h3>Modern Style</h3>
+          <p>Designed for your lifestyle</p>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon">↗</span>
+        <div>
+          <h3>Easy Shopping</h3>
+          <p>Simple and convenient</p>
+        </div>
+      </div>
+
+      <div class="benefit">
+        <span class="benefit-icon">♧</span>
+        <div>
+          <h3>Flexible Payment</h3>
+          <p>M-Pesa or Cash on Delivery</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section section-container" id="categories">
+      <div class="section-heading">
+        <div>
+          <p class="section-eyebrow">EXPLORE OUR STYLE</p>
+          <h2>Shop by <span>Category</span></h2>
+        </div>
+      </div>
+
+      <div class="category-grid">
+
+        <button class="category-card" data-category="Men">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=85"
+            alt="Men's fashion"
+            loading="lazy">
+          <div class="category-card-overlay">
+            <h3>Men</h3>
+            <span>Explore Collection →</span>
+          </div>
+        </button>
+
+        <button class="category-card" data-category="Women">
+          <img
+            src="https://images.unsplash.com/photo-1539109136881-3be0616ac7d8?auto=format&fit=crop&w=700&q=85"
+            alt="Women's fashion"
+            loading="lazy">
+          <div class="category-card-overlay">
+            <h3>Women</h3>
+            <span>Explore Collection →</span>
+          </div>
+        </button>
+
+        <button class="category-card" data-category="Shoes">
+          <img
+            src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85"
+            alt="Fashion sneakers"
+            loading="lazy">
+          <div class="category-card-overlay">
+            <h3>Shoes</h3>
+            <span>Explore Collection →</span>
+          </div>
+        </button>
+
+        <button class="category-card" data-category="Accessories">
+          <img
+            src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=85"
+            alt="Premium accessories"
+            loading="lazy">
+          <div class="category-card-overlay">
+            <h3>Accessories</h3>
+            <span>Explore Collection →</span>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop-section section-container" id="shop">
+
+      <div class="section-heading shop-heading">
+        <div>
+          <p class="section-eyebrow">CURATED FOR YOU</p>
+          <h2>Featured <span>Products</span></h2>
+        </div>
+
+        <div class="shop-controls">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search products..."
+            aria-label="Search products">
+
+          <select id="categoryFilter" aria-label="Filter category">
+            <option value="All">All Categories</option>
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+
+          <select id="sortFilter" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="low-high">Price: Low to High</option>
+            <option value="high-low">Price: High to Low</option>
+            <option value="name">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+        <!-- Products are created by app.js -->
+      </div>
+
+      <div class="no-products" id="noProducts" hidden>
+        <h3>No products found</h3>
+        <p>Try another search or category.</p>
+      </div>
+
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-section">
+      <div class="promo-content">
+        <p class="section-eyebrow">ELEVATE YOUR WARDROBE</p>
+        <h2>Make every outfit<br><span>an experience.</span></h2>
+        <p>Discover pieces that define your personal style.</p>
+        <a href="#shop" class="gold-button">DISCOVER MORE →</a>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section section-container" id="about">
+      <div class="about-content">
+        <p class="section-eyebrow">OUR PHILOSOPHY</p>
+        <h2>Fashion is more than clothing.<br>
+          <span>It's your identity.</span>
+        </h2>
+        <p>
+          At LUXEWEAR, we believe style is a powerful expression of
+          individuality. Our collections bring together modern design,
+          everyday comfort, and a premium look.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cart Drawer -->
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+
+    <div class="cart-header">
+      <h2>Your Shopping Bag</h2>
+      <button id="closeCart" class="close-button" aria-label="Close cart">
+        ×
+      </button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items generated by app.js -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">KES 0</strong>
+      </div>
+
+      <p class="cart-note">
+        Delivery charges will be calculated during checkout.
+      </p>
+
+      <button id="checkoutButton" class="gold-button checkout-button">
+        PROCEED TO CHECKOUT →
+      </button>
+
+      <button id="continueShopping" class="continue-shopping">
+        Continue Shopping
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- Product Modal -->
+  <div class="product-modal-backdrop" id="productModalBackdrop">
+    <div class="product-modal" id="productModal" role="dialog" aria-modal="true">
+      <button class="close-button modal-close" id="closeProductModal" aria-label="Close">
+        ×
+      </button>
+
+      <div id="productModalContent">
+        <!-- Product details generated by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="newsletter-content">
+      <p class="section-eyebrow">STAY IN STYLE</p>
+      <h2>Join the <span>LUXEWEAR</span> community</h2>
+      <p>Get updates about new collections and exclusive offers.</p>
+
+      <form id="newsletterForm" class="newsletter-form">
+        <input
+          type="email"
+          id="newsletterEmail"
+          placeholder="Enter your email address"
+          required>
+
+        <button type="submit" class="gold-button">
+          SUBSCRIBE
+        </button>
+      </form>
+
+      <p id="newsletterMessage" class="newsletter-message"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-main">
+
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          LUXE<span>WEAR</span>
+        </a>
+
+        <p>
+          Premium fashion. Modern identity.
+          Discover your style with LUXEWEAR.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>SHOP</h3>
+        <a href="#shop">All Products</a>
+        <a href="#categories">Collections</a>
+        <a href="#shop">Featured</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>MY ACCOUNT</h3>
+        <a href="login.html">Sign In</a>
+        <a href="register.html">Create Account</a>
+        <a href="orders.html">My Orders</a>
+        <a href="profile.html">My Profile</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>INFORMATION</h3>
+        <a href="#about">About Us</a>
+        <a href="checkout.html">Payment Options</a>
+        <a href="#about">Contact</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 LUXEWEAR. All rights reserved.</p>
+      <p>Premium Fashion <span>◆</span> Kenya</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
+
