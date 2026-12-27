@@ -1,1 +1,657 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Orders | LUXEWEAR</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .orders-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      background: #0b0b0b;
+      gap: 20px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: #d4af37;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .header-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .header-links a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .header-links a:hover {
+      color: #d4af37;
+    }
+
+    .orders-hero {
+      padding: 55px 7% 35px;
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%),
+        #080808;
+    }
+
+    .orders-hero .eyebrow {
+      color: #d4af37;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .orders-hero h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 0 0 15px;
+    }
+
+    .orders-hero p {
+      color: #aaa;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .orders-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 7% 70px;
+    }
+
+    .orders-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .orders-toolbar h2 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .orders-count {
+      color: #d4af37;
+      font-size: 13px;
+    }
+
+    .order-card {
+      background: #111;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 14px;
+      padding: 25px;
+      margin-bottom: 22px;
+      transition: border-color 0.3s;
+    }
+
+    .order-card:hover {
+      border-color: rgba(212, 175, 55, 0.55);
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #292929;
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+    }
+
+    .order-id {
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .order-date {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(212, 175, 55, 0.12);
+      color: #d4af37;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .status-badge.delivered {
+      color: #7ee6a5;
+      background: rgba(50, 200, 100, 0.1);
+      border-color: rgba(50, 200, 100, 0.3);
+    }
+
+    .status-badge.cancelled {
+      color: #ff7777;
+      background: rgba(255, 60, 60, 0.1);
+      border-color: rgba(255, 60, 60, 0.3);
+    }
+
+    .order-products {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .order-product {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #0a0a0a;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .product-image {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1b1b1b;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-info h3 {
+      font-size: 14px;
+      margin: 0 0 8px;
+      color: #eee;
+    }
+
+    .product-info p {
+      color: #888;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .product-price {
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .order-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid #292929;
+      padding-top: 20px;
+    }
+
+    .payment-details {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .payment-details strong {
+      color: #eee;
+    }
+
+    .order-total {
+      text-align: right;
+    }
+
+    .order-total span {
+      display: block;
+      color: #999;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .order-total strong {
+      color: #d4af37;
+      font-size: 24px;
+    }
+
+    .empty-orders {
+      text-align: center;
+      padding: 65px 25px;
+      background: #111;
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+      border-radius: 15px;
+    }
+
+    .empty-icon {
+      font-size: 55px;
+      margin-bottom: 20px;
+      color: #d4af37;
+    }
+
+    .empty-orders h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .empty-orders p {
+      color: #999;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 25px;
+    }
+
+    .shop-button {
+      display: inline-block;
+      padding: 14px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #d4af37, #f4d675);
+      color: #080808;
+      font-weight: bold;
+      font-size: 13px;
+    }
+
+    .shop-button:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+    }
+
+    .orders-footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      color: #777;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .orders-header {
+        padding: 20px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .header-links {
+        gap: 12px;
+      }
+
+      .header-links a {
+        font-size: 12px;
+      }
+
+      .orders-hero {
+        padding: 40px 20px 25px;
+      }
+
+      .orders-container {
+        padding: 20px 15px 50px;
+      }
+
+      .order-card {
+        padding: 17px;
+      }
+
+      .product-image {
+        width: 55px;
+        height: 55px;
+      }
+
+      .product-price {
+        font-size: 12px;
+      }
+
+      .order-total strong {
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="orders-header">
+    <a href="index.html" class="brand">LUXEWEAR</a>
+
+    <nav class="header-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Shop</a>
+      <a href="login.html" id="accountLink">Sign In</a>
+    </nav>
+  </header>
+
+  <section class="orders-hero">
+    <div class="eyebrow">Your Shopping Journey</div>
+
+    <h1>My Orders</h1>
+
+    <p>
+      Track your purchases, review your order details, and stay updated
+      on your LUXEWEAR fashion orders.
+    </p>
+  </section>
+
+  <main class="orders-container">
+
+    <div class="orders-toolbar">
+      <h2>Order History</h2>
+      <span class="orders-count" id="ordersCount">0 Orders</span>
+    </div>
+
+    <div id="ordersList"></div>
+
+  </main>
+
+  <footer class="orders-footer">
+    © <span id="currentYear"></span> LUXEWEAR. All rights reserved.
+  </footer>
+
+  <script>
+    const ordersList = document.getElementById("ordersList");
+    const ordersCount = document.getElementById("ordersCount");
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    function formatCurrency(amount) {
+      return "KES " + Number(amount || 0).toLocaleString("en-KE");
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+
+      if (isNaN(date.getTime())) {
+        return "Date unavailable";
+      }
+
+      return date.toLocaleDateString("en-KE", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => {
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        };
+
+        return entities[character];
+      });
+    }
+
+    function getStatusClass(status) {
+      const normalized = String(status || "").toLowerCase();
+
+      if (normalized.includes("delivered")) return "delivered";
+      if (normalized.includes("cancelled")) return "cancelled";
+
+      return "";
+    }
+
+    function renderEmptyOrders() {
+      ordersList.innerHTML = `
+        <section class="empty-orders">
+          <div class="empty-icon">♛</div>
+
+          <h2>No Orders Yet</h2>
+
+          <p>
+            You haven't placed any orders yet.<br>
+            Explore our premium fashion collection and find your style.
+          </p>
+
+          <a href="index.html#products" class="shop-button">
+            START SHOPPING
+          </a>
+        </section>
+      `;
+    }
+
+    function renderOrders() {
+      let currentUser = null;
+      let allOrders = [];
+
+      try {
+        currentUser = JSON.parse(
+          localStorage.getItem("luxewear_user") || "null"
+        );
+
+        allOrders = JSON.parse(
+          localStorage.getItem("luxewear_orders") || "[]"
+        );
+      } catch (error) {
+        renderEmptyOrders();
+        ordersCount.textContent = "0 Orders";
+        return;
+      }
+
+      if (!currentUser || !currentUser.loggedIn) {
+        ordersCount.textContent = "Sign in required";
+
+        ordersList.innerHTML = `
+          <section class="empty-orders">
+            <div class="empty-icon">♛</div>
+
+            <h2>Please Sign In</h2>
+
+            <p>
+              Sign in to view your order history.
+            </p>
+
+            <a href="login.html" class="shop-button">
+              SIGN IN
+            </a>
+          </section>
+        `;
+
+        return;
+      }
+
+      document.getElementById("accountLink").textContent = "My Account";
+
+      /*
+        This supports orders that contain a userId, userEmail,
+        or customer email field.
+      */
+
+      const userOrders = allOrders.filter(order => {
+        const orderUserId = order.userId || order.customerId;
+        const orderEmail =
+          order.userEmail ||
+          order.email ||
+          (order.customer && order.customer.email);
+
+        if (orderUserId && currentUser.id) {
+          return String(orderUserId) === String(currentUser.id);
+        }
+
+        if (orderEmail && currentUser.email) {
+          return String(orderEmail).toLowerCase() ===
+                 String(currentUser.email).toLowerCase();
+        }
+
+        return false;
+      });
+
+      userOrders.sort((a, b) => {
+        return new Date(b.createdAt || b.date || 0) -
+               new Date(a.createdAt || a.date || 0);
+      });
+
+      ordersCount.textContent =
+        userOrders.length + (userOrders.length === 1 ? " Order" : " Orders");
+
+      if (userOrders.length === 0) {
+        renderEmptyOrders();
+        return;
+      }
+
+      ordersList.innerHTML = userOrders.map(order => {
+        const orderId = order.id || order.orderId || "Order";
+        const orderDate = order.createdAt || order.date;
+        const status = order.status || "Processing";
+
+        const products = order.items || order.products || [];
+
+        const total =
+          order.total ??
+          order.grandTotal ??
+          order.amount ??
+          0;
+
+        const paymentMethod =
+          order.paymentMethod ||
+          order.payment ||
+          "Not specified";
+
+        const productHTML = products.map(item => {
+          const name =
+            item.name ||
+            item.title ||
+            item.productName ||
+            "Fashion Product";
+
+          const image =
+            item.image ||
+            item.imageUrl ||
+            item.img ||
+            "";
+
+          const quantity = Number(item.quantity || 1);
+
+          const price = Number(
+            item.price ||
+            item.unitPrice ||
+            item.productPrice ||
+            0
+          );
+
+          return `
+            <div class="order-product">
+
+              <img
+                class="product-image"
+                src="${escapeHTML(image)}"
+                alt="${escapeHTML(name)}"
+                onerror="this.style.display='none'"
+              >
+
+              <div class="product-info">
+                <h3>${escapeHTML(name)}</h3>
+
+                <p>
+                  Quantity: ${quantity}
+                </p>
+              </div>
+
+              <div class="product-price">
+                ${formatCurrency(price * quantity)}
+              </div>
+
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article class="order-card">
+
+            <div class="order-top">
+
+              <div>
+                <div class="order-id">
+                  ORDER #${escapeHTML(orderId)}
+                </div>
+
+                <div class="order-date">
+                  Placed on ${formatDate(orderDate)}
+                </div>
+              </div>
+
+              <span class="status-badge ${getStatusClass(status)}">
+                ${escapeHTML(status)}
+              </span>
+
+            </div>
+
+            <div class="order-products">
+              ${productHTML || "<p>No product details available.</p>"}
+            </div>
+
+            <div class="order-bottom">
+
+              <div class="payment-details">
+                <div>
+                  Payment Method:
+                  <strong>${escapeHTML(paymentMethod)}</strong>
+                </div>
+
+                <div>
+                  Payment Status:
+                  <strong>
+                    ${escapeHTML(order.paymentStatus || "Not specified")}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="order-total">
+                <span>Order Total</span>
+                <strong>${formatCurrency(total)}</strong>
+              </div>
+
+            </div>
+
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderOrders();
+  </script>
+
+</body>
+</html>
+
