@@ -1,1 +1,560 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+
+  <title>Checkout | LUXEWEAR</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .checkout-page {
+      min-height: 100vh;
+      padding: 60px 5%;
+      background:
+        radial-gradient(circle at top right, rgba(212,175,55,0.07), transparent 35%),
+        #080808;
+    }
+
+    .checkout-container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .checkout-top {
+      margin-bottom: 40px;
+    }
+
+    .checkout-top a {
+      color: #d4af37;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .checkout-top h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(35px, 5vw, 50px);
+    }
+
+    .checkout-top h1 span {
+      color: #d4af37;
+    }
+
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 35px;
+      align-items: start;
+    }
+
+    .checkout-panel {
+      background: #141414;
+      border: 1px solid rgba(212,175,55,0.2);
+      padding: 30px;
+      border-radius: 3px;
+    }
+
+    .checkout-panel h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 24px;
+      margin-bottom: 25px;
+    }
+
+    .checkout-form-group {
+      margin-bottom: 20px;
+    }
+
+    .checkout-form-group label {
+      display: block;
+      color: #ccc;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .checkout-form-group input,
+    .checkout-form-group select,
+    .checkout-form-group textarea {
+      width: 100%;
+      padding: 13px 14px;
+      background: #202020;
+      color: white;
+      border: 1px solid #333;
+      outline: none;
+      border-radius: 2px;
+      font-size: 13px;
+    }
+
+    .checkout-form-group input:focus,
+    .checkout-form-group select:focus,
+    .checkout-form-group textarea:focus {
+      border-color: #d4af37;
+    }
+
+    .checkout-form-group textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .checkout-two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .payment-options {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 17px;
+      background: #202020;
+      border: 1px solid #333;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .payment-option:has(input:checked) {
+      border-color: #d4af37;
+      background: rgba(212,175,55,0.06);
+    }
+
+    .payment-option input {
+      accent-color: #d4af37;
+    }
+
+    .payment-option strong {
+      display: block;
+      font-size: 13px;
+    }
+
+    .payment-option small {
+      display: block;
+      color: #999;
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .payment-logo {
+      font-size: 13px;
+      font-weight: 800;
+      color: #d4af37;
+      min-width: 50px;
+    }
+
+    .checkout-order-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #2c2c2c;
+    }
+
+    .checkout-order-item img {
+      width: 70px;
+      height: 85px;
+      object-fit: cover;
+      background: #222;
+    }
+
+    .checkout-order-item-info {
+      flex: 1;
+    }
+
+    .checkout-order-item-info h3 {
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .checkout-order-item-info p {
+      color: #999;
+      font-size: 11px;
+    }
+
+    .checkout-order-item-price {
+      color: #d4af37;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .checkout-summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+      color: #aaa;
+      font-size: 13px;
+    }
+
+    .checkout-summary-row strong {
+      color: white;
+    }
+
+    .checkout-total {
+      border-top: 1px solid #333;
+      padding-top: 20px;
+      margin-top: 20px;
+      font-size: 16px;
+    }
+
+    .checkout-total strong {
+      color: #d4af37;
+      font-size: 20px;
+    }
+
+    .place-order-button {
+      width: 100%;
+      margin-top: 25px;
+      border: none;
+    }
+
+    .checkout-security-note {
+      text-align: center;
+      color: #777;
+      font-size: 10px;
+      margin-top: 15px;
+    }
+
+    .checkout-empty {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .checkout-empty h2 {
+      margin-bottom: 10px;
+    }
+
+    .checkout-empty p {
+      color: #999;
+      margin-bottom: 25px;
+    }
+
+    .checkout-empty a {
+      display: inline-block;
+    }
+
+    .order-success {
+      display: none;
+      max-width: 650px;
+      margin: 50px auto;
+      padding: 45px 30px;
+      text-align: center;
+      background: #141414;
+      border: 1px solid rgba(212,175,55,0.3);
+    }
+
+    .order-success.active {
+      display: block;
+    }
+
+    .success-icon {
+      font-size: 55px;
+      color: #d4af37;
+      margin-bottom: 15px;
+    }
+
+    .order-success h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 35px;
+      margin-bottom: 15px;
+    }
+
+    .order-success h1 span {
+      color: #d4af37;
+    }
+
+    .order-success p {
+      color: #aaa;
+      margin-bottom: 15px;
+    }
+
+    .success-order-number {
+      color: #d4af37 !important;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    @media (max-width: 850px) {
+      .checkout-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .checkout-page {
+        padding: 35px 4%;
+      }
+
+      .checkout-panel {
+        padding: 20px;
+      }
+
+      .checkout-two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .order-success h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement-bar">
+    LUXEWEAR — PREMIUM FASHION
+  </div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo">
+        LUXE<span>WEAR</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="header-icon">←</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+
+    <div class="checkout-container">
+
+      <div class="checkout-top">
+        <a href="index.html">← Continue Shopping</a>
+        <h1>Secure <span>Checkout</span></h1>
+      </div>
+
+      <!-- Checkout Form -->
+      <div id="checkoutContent">
+
+        <form id="checkoutForm">
+
+          <div class="checkout-layout">
+
+            <!-- Customer Information -->
+            <section class="checkout-panel">
+
+              <h2>Delivery Information</h2>
+
+              <div class="checkout-two-columns">
+
+                <div class="checkout-form-group">
+                  <label for="customerName">Full Name *</label>
+                  <input
+                    type="text"
+                    id="customerName"
+                    name="customerName"
+                    placeholder="Your full name"
+                    required
+                    minlength="2"
+                    autocomplete="name">
+                </div>
+
+                <div class="checkout-form-group">
+                  <label for="customerPhone">Phone Number *</label>
+                  <input
+                    type="tel"
+                    id="customerPhone"
+                    name="customerPhone"
+                    placeholder="07XXXXXXXX or 2547XXXXXXXX"
+                    required
+                    pattern="^(?:\+?254|0)[17]\d{8}$"
+                    autocomplete="tel">
+                </div>
+
+              </div>
+
+              <div class="checkout-form-group">
+                <label for="customerEmail">Email Address *</label>
+                <input
+                  type="email"
+                  id="customerEmail"
+                  name="customerEmail"
+                  placeholder="you@example.com"
+                  required
+                  autocomplete="email">
+              </div>
+
+              <div class="checkout-form-group">
+                <label for="customerCounty">County *</label>
+                <select id="customerCounty" name="customerCounty" required>
+                  <option value="">Select your county</option>
+                  <option>Nairobi</option>
+                  <option>Mombasa</option>
+                  <option>Kisumu</option>
+                  <option>Uasin Gishu</option>
+                  <option>Nakuru</option>
+                  <option>Kiambu</option>
+                  <option>Machakos</option>
+                  <option>Kakamega</option>
+                  <option>Meru</option>
+                  <option>Nyeri</option>
+                  <option>Kericho</option>
+                  <option>Trans Nzoia</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div class="checkout-form-group">
+                <label for="customerAddress">Delivery Address *</label>
+                <textarea
+                  id="customerAddress"
+                  name="customerAddress"
+                  placeholder="Estate, street, building, town or delivery location"
+                  required
+                  minlength="5"
+                  autocomplete="street-address"></textarea>
+              </div>
+
+              <h2>Payment Method</h2>
+
+              <div class="payment-options">
+
+                <label class="payment-option">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="mpesa"
+                    checked>
+
+                  <span class="payment-logo">M-PESA</span>
+
+                  <span>
+                    <strong>M-Pesa</strong>
+                    <small>Mobile money payment (demo)</small>
+                  </span>
+                </label>
+
+                <label class="payment-option">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value="cod">
+
+                  <span class="payment-logo">C.O.D</span>
+
+                  <span>
+                    <strong>Cash on Delivery</strong>
+                    <small>Pay when your order is delivered</small>
+                  </span>
+                </label>
+
+              </div>
+
+              <div id="mpesaNotice" class="checkout-form-group">
+                <label for="mpesaPhone">M-Pesa Phone Number</label>
+                <input
+                  type="tel"
+                  id="mpesaPhone"
+                  name="mpesaPhone"
+                  placeholder="07XXXXXXXX or 2547XXXXXXXX"
+                  pattern="^(?:\+?254|0)[17]\d{8}$">
+
+                <small style="color:#999;font-size:10px;">
+                  This frontend demo does not send a real STK push.
+                </small>
+              </div>
+
+            </section>
+
+            <!-- Order Summary -->
+            <aside class="checkout-panel">
+
+              <h2>Your Order</h2>
+
+              <div id="checkoutOrderItems">
+                <!-- Items rendered by checkout.js -->
+              </div>
+
+              <div class="checkout-summary-row">
+                <span>Subtotal</span>
+                <strong id="checkoutSubtotal">KES 0</strong>
+              </div>
+
+              <div class="checkout-summary-row">
+                <span>Delivery</span>
+                <strong id="checkoutDelivery">KES 0</strong>
+              </div>
+
+              <div class="checkout-summary-row checkout-total">
+                <span>Total</span>
+                <strong id="checkoutTotal">KES 0</strong>
+              </div>
+
+              <button
+                type="submit"
+                class="gold-button place-order-button"
+                id="placeOrderButton">
+                PLACE ORDER →
+              </button>
+
+              <p class="checkout-security-note">
+                Frontend demo checkout. No real payment is processed.
+              </p>
+
+            </aside>
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <!-- Order Confirmation -->
+      <section class="order-success" id="orderSuccess">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Order <span>Received!</span></h1>
+
+        <p>
+          Thank you for shopping with LUXEWEAR.
+          Your demo order has been recorded on this browser.
+        </p>
+
+        <p class="success-order-number" id="successOrderNumber"></p>
+
+        <p id="successPaymentMessage"></p>
+
+        <a href="orders.html" class="gold-button">
+          VIEW MY ORDERS →
+        </a>
+
+        <a href="index.html" class="continue-shopping" style="display:block;margin-top:20px;">
+          Continue Shopping
+        </a>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bottom">
+      <p>© 2026 LUXEWEAR. All rights reserved.</p>
+      <p>Premium Fashion <span>◆</span> Kenya</p>
+    </div>
+  </footer>
+
+  <script src="checkout.js"></script>
+
+</body>
+</html>
+
