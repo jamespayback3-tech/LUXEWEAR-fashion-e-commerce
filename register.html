@@ -1,1 +1,628 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Create Account | LUXEWEAR</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(212, 175, 55, 0.12), transparent 35%),
+        #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .register-header {
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .brand {
+      color: #d4af37;
+      text-decoration: none;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .back-home {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-home:hover {
+      color: #d4af37;
+    }
+
+    .register-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 45px 20px;
+    }
+
+    .register-card {
+      width: 100%;
+      max-width: 500px;
+      background: #111;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .register-icon {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      font-size: 28px;
+    }
+
+    .register-card h1 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .register-subtitle {
+      text-align: center;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ddd;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .form-group input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 15px;
+      border: 1px solid #333;
+      background: #080808;
+      color: #fff;
+      border-radius: 9px;
+      outline: none;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #d4af37;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #d4af37;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .password-strength {
+      margin-top: 9px;
+      font-size: 12px;
+      color: #888;
+    }
+
+    .strength-bar {
+      height: 4px;
+      background: #333;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      width: 0;
+      background: #d4af37;
+      transition: width 0.3s;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 22px 0;
+      color: #aaa;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .terms input {
+      margin-top: 3px;
+      accent-color: #d4af37;
+    }
+
+    .terms a {
+      color: #d4af37;
+      text-decoration: none;
+    }
+
+    .register-button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #d4af37, #f4d675);
+      color: #080808;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .register-button:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .register-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(255, 60, 60, 0.1);
+      border: 1px solid rgba(255, 60, 60, 0.4);
+      color: #ff7777;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(50, 200, 100, 0.1);
+      border: 1px solid rgba(50, 200, 100, 0.4);
+      color: #7ee6a5;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #777;
+      font-size: 12px;
+      margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #333;
+    }
+
+    .login-link {
+      text-align: center;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .login-link a {
+      color: #d4af37;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .register-footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    @media (max-width: 480px) {
+      .register-header {
+        padding: 20px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .register-card {
+        padding: 28px 22px;
+      }
+
+      .register-card h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="register-header">
+    <a href="index.html" class="brand">LUXEWEAR</a>
+    <a href="index.html" class="back-home">← Back to Store</a>
+  </header>
+
+  <main class="register-container">
+    <section class="register-card">
+
+      <div class="register-icon">♛</div>
+
+      <h1>Create Account</h1>
+
+      <p class="register-subtitle">
+        Join LUXEWEAR and experience premium fashion and exclusive styles.
+      </p>
+
+      <div id="registerMessage" class="message" role="alert"></div>
+
+      <form id="registerForm">
+
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            minlength="2"
+            maxlength="80"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="07XXXXXXXX or +2547XXXXXXXX"
+            autocomplete="tel"
+            pattern="^(?:\+?254|0)[17][0-9]{8}$"
+            title="Enter a valid Kenyan phone number"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Create Password</label>
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Create a strong password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+            >
+              Show
+            </button>
+          </div>
+
+          <div class="password-strength">
+            <span id="strengthText">Password strength: Not entered</span>
+
+            <div class="strength-bar">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Repeat your password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmPassword"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <label class="terms">
+          <input type="checkbox" id="terms" required>
+
+          <span>
+            I agree to the
+            <a href="#" id="termsLink">Terms & Conditions</a>
+            and acknowledge the store's privacy practices.
+          </span>
+        </label>
+
+        <button type="submit" class="register-button" id="registerButton">
+          CREATE ACCOUNT
+        </button>
+
+      </form>
+
+      <div class="divider">OR</div>
+
+      <p class="login-link">
+        Already have an account?
+        <a href="login.html">Sign In</a>
+      </p>
+
+    </section>
+  </main>
+
+  <footer class="register-footer">
+    © <span id="currentYear"></span> LUXEWEAR. All rights reserved.
+  </footer>
+
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const fullNameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const passwordInput = document.getElementById("password");
+    const confirmPasswordInput = document.getElementById("confirmPassword");
+
+    const registerMessage = document.getElementById("registerMessage");
+    const registerButton = document.getElementById("registerButton");
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    function showMessage(message, type) {
+      registerMessage.textContent = message;
+      registerMessage.className = "message " + type;
+    }
+
+    // Show / Hide Password
+    document.querySelectorAll(".toggle-password").forEach(button => {
+      button.addEventListener("click", function() {
+        const target = document.getElementById(this.dataset.target);
+        const isPassword = target.type === "password";
+
+        target.type = isPassword ? "text" : "password";
+        this.textContent = isPassword ? "Hide" : "Show";
+      });
+    });
+
+    // Password strength indicator
+    passwordInput.addEventListener("input", function() {
+      const password = this.value;
+      let score = 0;
+
+      if (password.length >= 8) score++;
+      if (/[A-Z]/.test(password)) score++;
+      if (/[a-z]/.test(password)) score++;
+      if (/[0-9]/.test(password)) score++;
+      if (/[^A-Za-z0-9]/.test(password)) score++;
+
+      const strengthFill = document.getElementById("strengthFill");
+      const strengthText = document.getElementById("strengthText");
+
+      const strengthLevels = [
+        { text: "Password strength: Very weak", width: "10%" },
+        { text: "Password strength: Weak", width: "25%" },
+        { text: "Password strength: Fair", width: "45%" },
+        { text: "Password strength: Good", width: "65%" },
+        { text: "Password strength: Strong", width: "85%" },
+        { text: "Password strength: Excellent", width: "100%" }
+      ];
+
+      strengthFill.style.width = strengthLevels[score].width;
+      strengthText.textContent = password
+        ? strengthLevels[score].text
+        : "Password strength: Not entered";
+    });
+
+    // Confirm password validation
+    confirmPasswordInput.addEventListener("input", function() {
+      if (this.value && this.value !== passwordInput.value) {
+        this.setCustomValidity("Passwords do not match.");
+      } else {
+        this.setCustomValidity("");
+      }
+    });
+
+    passwordInput.addEventListener("input", function() {
+      if (confirmPasswordInput.value) {
+        confirmPasswordInput.setCustomValidity(
+          confirmPasswordInput.value !== passwordInput.value
+            ? "Passwords do not match."
+            : ""
+        );
+      }
+    });
+
+    // Demo Terms & Conditions
+    document.getElementById("termsLink").addEventListener("click", function(event) {
+      event.preventDefault();
+
+      alert(
+        "LUXEWEAR Terms & Conditions\n\n" +
+        "This is a frontend demonstration store. Account registration " +
+        "and shopping data are stored locally in your browser. " +
+        "Real account security, privacy policies, and payment processing " +
+        "must be implemented before production use."
+      );
+    });
+
+    // Account registration
+    registerForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (passwordInput.value !== confirmPasswordInput.value) {
+        showMessage("Your passwords do not match.", "error");
+        confirmPasswordInput.focus();
+        return;
+      }
+
+      if (passwordInput.value.length < 8) {
+        showMessage("Your password must contain at least 8 characters.", "error");
+        passwordInput.focus();
+        return;
+      }
+
+      if (!document.getElementById("terms").checked) {
+        showMessage("Please accept the Terms & Conditions.", "error");
+        return;
+      }
+
+      registerButton.disabled = true;
+      registerButton.textContent = "CREATING ACCOUNT...";
+
+      try {
+        /*
+          FRONTEND DEMO ONLY
+
+          This stores accounts in localStorage.
+          Do not use this method for real customer passwords.
+          A production site requires secure server-side authentication.
+        */
+
+        const storedUsers = JSON.parse(
+          localStorage.getItem("luxewear_users") || "[]"
+        );
+
+        const email = emailInput.value.trim().toLowerCase();
+
+        const existingUser = storedUsers.find(user =>
+          user.email &&
+          user.email.toLowerCase() === email
+        );
+
+        if (existingUser) {
+          showMessage(
+            "An account with this email already exists. Please sign in.",
+            "error"
+          );
+
+          registerButton.disabled = false;
+          registerButton.textContent = "CREATE ACCOUNT";
+          return;
+        }
+
+        const newUser = {
+          id: "user_" + Date.now(),
+          name: fullNameInput.value.trim(),
+          email: email,
+          phone: phoneInput.value.trim(),
+          password: passwordInput.value,
+          createdAt: new Date().toISOString()
+        };
+
+        storedUsers.push(newUser);
+
+        localStorage.setItem(
+          "luxewear_users",
+          JSON.stringify(storedUsers)
+        );
+
+        showMessage(
+          "Account created successfully! Redirecting to login...",
+          "success"
+        );
+
+        registerForm.reset();
+
+        document.getElementById("strengthFill").style.width = "0%";
+        document.getElementById("strengthText").textContent =
+          "Password strength: Not entered";
+
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 1500);
+
+      } catch (error) {
+        showMessage(
+          "Unable to create account. Please try again.",
+          "error"
+        );
+
+        registerButton.disabled = false;
+        registerButton.textContent = "CREATE ACCOUNT";
+      }
+    });
+  </script>
+
+</body>
+</html>
+
