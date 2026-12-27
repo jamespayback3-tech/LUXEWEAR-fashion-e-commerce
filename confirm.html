@@ -1,1 +1,711 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Order Confirmation | LUXEWEAR</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .confirm-header {
+      padding: 22px 7%;
+      background: #0b0b0b;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: #d4af37;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .header-link {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .header-link:hover {
+      color: #d4af37;
+    }
+
+    .confirmation-container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 55px 20px 75px;
+    }
+
+    .success-card {
+      text-align: center;
+      background:
+        radial-gradient(circle at top, rgba(212, 175, 55, 0.1), transparent 50%),
+        #111;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 18px;
+      padding: 45px 30px;
+      margin-bottom: 25px;
+    }
+
+    .success-icon {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      margin: 0 auto 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #080808;
+      background: linear-gradient(135deg, #d4af37, #f4d675);
+      font-size: 42px;
+      font-weight: bold;
+      animation: successPop 0.7s ease;
+    }
+
+    @keyframes successPop {
+      0% {
+        transform: scale(0.5);
+        opacity: 0;
+      }
+
+      70% {
+        transform: scale(1.15);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .success-card .eyebrow {
+      color: #d4af37;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .success-card h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      margin: 0 0 15px;
+    }
+
+    .success-card p {
+      color: #aaa;
+      line-height: 1.8;
+      max-width: 550px;
+      margin: 0 auto;
+      font-size: 14px;
+    }
+
+    .order-number {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 13px 22px;
+      border-radius: 8px;
+      background: #080808;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      word-break: break-word;
+    }
+
+    .details-card {
+      background: #111;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 15px;
+      padding: 28px;
+      margin-bottom: 25px;
+    }
+
+    .details-card h2 {
+      font-size: 21px;
+      margin: 0 0 22px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .detail-item {
+      padding: 15px;
+      background: #0a0a0a;
+      border-radius: 9px;
+      border: 1px solid #252525;
+    }
+
+    .detail-item span {
+      display: block;
+      color: #888;
+      font-size: 12px;
+      margin-bottom: 9px;
+    }
+
+    .detail-item strong {
+      color: #eee;
+      font-size: 14px;
+      word-break: break-word;
+    }
+
+    .products-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px;
+      background: #0a0a0a;
+      border: 1px solid #252525;
+      border-radius: 10px;
+    }
+
+    .product-image {
+      width: 65px;
+      height: 65px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #1b1b1b;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .product-info h3 {
+      font-size: 14px;
+      margin: 0 0 8px;
+    }
+
+    .product-info p {
+      color: #888;
+      font-size: 12px;
+      margin: 0;
+    }
+
+    .product-price {
+      color: #d4af37;
+      font-size: 14px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      color: #aaa;
+      font-size: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid #252525;
+    }
+
+    .summary-row.total {
+      border-bottom: none;
+      color: #d4af37;
+      font-size: 19px;
+      font-weight: bold;
+      padding-top: 20px;
+    }
+
+    .delivery-note {
+      padding: 18px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: #bbb;
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 20px;
+    }
+
+    .delivery-note strong {
+      color: #d4af37;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .action-button {
+      display: inline-block;
+      padding: 15px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      text-align: center;
+      transition: 0.2s;
+    }
+
+    .primary-button {
+      background: linear-gradient(135deg, #d4af37, #f4d675);
+      color: #080808;
+    }
+
+    .secondary-button {
+      background: #111;
+      color: #d4af37;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+    }
+
+    .action-button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .confirmation-footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      font-size: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .no-order {
+      text-align: center;
+      background: #111;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 15px;
+      padding: 50px 25px;
+    }
+
+    .no-order h2 {
+      margin-bottom: 15px;
+    }
+
+    .no-order p {
+      color: #999;
+      margin-bottom: 25px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 600px) {
+      .confirm-header {
+        padding: 20px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .confirmation-container {
+        padding: 35px 15px 50px;
+      }
+
+      .success-card {
+        padding: 35px 20px;
+      }
+
+      .details-card {
+        padding: 20px;
+      }
+
+      .details-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .product-image {
+        width: 55px;
+        height: 55px;
+      }
+
+      .product-price {
+        font-size: 12px;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .action-button {
+        width: 100%;
+        box-sizing: border-box;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="confirm-header">
+    <a href="index.html" class="brand">LUXEWEAR</a>
+
+    <a href="index.html" class="header-link">
+      ← Back to Store
+    </a>
+  </header>
+
+  <main class="confirmation-container">
+
+    <div id="confirmationContent"></div>
+
+  </main>
+
+  <footer class="confirmation-footer">
+    © <span id="currentYear"></span> LUXEWEAR. All rights reserved.
+  </footer>
+
+  <script>
+    const confirmationContent =
+      document.getElementById("confirmationContent");
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => {
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        };
+
+        return entities[character];
+      });
+    }
+
+    function formatCurrency(amount) {
+      return "KES " + Number(amount || 0).toLocaleString("en-KE");
+    }
+
+    function formatDate(dateValue) {
+      const date = new Date(dateValue);
+
+      if (isNaN(date.getTime())) {
+        return "Date unavailable";
+      }
+
+      return date.toLocaleString("en-KE", {
+        day: "numeric",
+        month: "long",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function getLatestOrder() {
+      try {
+        const latestOrderId =
+          localStorage.getItem("luxewear_last_order_id");
+
+        const orders = JSON.parse(
+          localStorage.getItem("luxewear_orders") || "[]"
+        );
+
+        if (latestOrderId) {
+          const matchedOrder = orders.find(order =>
+            String(order.id || order.orderId) ===
+            String(latestOrderId)
+          );
+
+          if (matchedOrder) {
+            return matchedOrder;
+          }
+        }
+
+        return orders.length ? orders[orders.length - 1] : null;
+
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function showNoOrder() {
+      confirmationContent.innerHTML = `
+        <section class="no-order">
+          <h2>No Order Found</h2>
+
+          <p>
+            We couldn't find a recent order confirmation.
+            Start shopping and place an order to see your confirmation here.
+          </p>
+
+          <a href="index.html#products" class="action-button primary-button">
+            START SHOPPING
+          </a>
+        </section>
+      `;
+    }
+
+    function renderConfirmation() {
+      const order = getLatestOrder();
+
+      if (!order) {
+        showNoOrder();
+        return;
+      }
+
+      const orderId = order.id || order.orderId || "Unavailable";
+      const orderDate = order.createdAt || order.date || new Date();
+      const status = order.status || "Processing";
+
+      const paymentMethod =
+        order.paymentMethod ||
+        order.payment ||
+        "Not specified";
+
+      const paymentStatus =
+        order.paymentStatus ||
+        "Not specified";
+
+      const customer =
+        order.customer ||
+        {};
+
+      const customerName =
+        order.customerName ||
+        customer.name ||
+        "Customer";
+
+      const customerEmail =
+        order.userEmail ||
+        order.email ||
+        customer.email ||
+        "";
+
+      const customerPhone =
+        order.phone ||
+        customer.phone ||
+        "";
+
+      const address =
+        order.address ||
+        customer.address ||
+        "";
+
+      const county =
+        order.county ||
+        customer.county ||
+        "";
+
+      const products =
+        order.items ||
+        order.products ||
+        [];
+
+      const subtotal = Number(
+        order.subtotal ??
+        order.total ??
+        order.grandTotal ??
+        order.amount ??
+        0
+      );
+
+      const deliveryFee = Number(
+        order.deliveryFee ??
+        order.shipping ??
+        0
+      );
+
+      const total = Number(
+        order.grandTotal ??
+        order.total ??
+        order.amount ??
+        (subtotal + deliveryFee)
+      );
+
+      const productHTML = products.map(item => {
+        const name =
+          item.name ||
+          item.title ||
+          item.productName ||
+          "Fashion Product";
+
+        const image =
+          item.image ||
+          item.imageUrl ||
+          item.img ||
+          "";
+
+        const quantity = Number(item.quantity || 1);
+
+        const price = Number(
+          item.price ||
+          item.unitPrice ||
+          item.productPrice ||
+          0
+        );
+
+        return `
+          <div class="product-item">
+
+            <img
+              class="product-image"
+              src="${escapeHTML(image)}"
+              alt="${escapeHTML(name)}"
+              onerror="this.style.display='none'"
+            >
+
+            <div class="product-info">
+              <h3>${escapeHTML(name)}</h3>
+
+              <p>Quantity: ${quantity}</p>
+            </div>
+
+            <div class="product-price">
+              ${formatCurrency(price * quantity)}
+            </div>
+
+          </div>
+        `;
+      }).join("");
+
+      confirmationContent.innerHTML = `
+        <section class="success-card">
+
+          <div class="success-icon">✓</div>
+
+          <div class="eyebrow">Order Received</div>
+
+          <h1>Thank You for Shopping!</h1>
+
+          <p>
+            Thank you, ${escapeHTML(customerName)}.
+            Your LUXEWEAR order has been recorded.
+            Please keep your order number for reference.
+          </p>
+
+          <div class="order-number">
+            ORDER #${escapeHTML(orderId)}
+          </div>
+
+        </section>
+
+        <section class="details-card">
+
+          <h2>Order Information</h2>
+
+          <div class="details-grid">
+
+            <div class="detail-item">
+              <span>Order Date</span>
+              <strong>${formatDate(orderDate)}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Order Status</span>
+              <strong>${escapeHTML(status)}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Payment Method</span>
+              <strong>${escapeHTML(paymentMethod)}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Payment Status</span>
+              <strong>${escapeHTML(paymentStatus)}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Email Address</span>
+              <strong>${escapeHTML(customerEmail || "Not provided")}</strong>
+            </div>
+
+            <div class="detail-item">
+              <span>Phone Number</span>
+              <strong>${escapeHTML(customerPhone || "Not provided")}</strong>
+            </div>
+
+          </div>
+
+        </section>
+
+        <section class="details-card">
+
+          <h2>Products Ordered</h2>
+
+          <div class="products-list">
+            ${productHTML || "<p>No product details available.</p>"}
+          </div>
+
+        </section>
+
+        <section class="details-card">
+
+          <h2>Order Summary</h2>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong>${formatCurrency(subtotal)}</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Delivery Fee</span>
+            <strong>${formatCurrency(deliveryFee)}</strong>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <strong>${formatCurrency(total)}</strong>
+          </div>
+
+          <div class="delivery-note">
+            <strong>Delivery Address</strong><br>
+
+            ${escapeHTML(address || "Address not provided")}
+            ${county ? ", " + escapeHTML(county) : ""}
+
+            <br><br>
+
+            Your order is currently marked as
+            <strong>${escapeHTML(status)}</strong>.
+            This demo does not send real shipping updates or process payments.
+          </div>
+
+        </section>
+
+        <div class="action-buttons">
+
+          <a href="orders.html" class="action-button secondary-button">
+            VIEW MY ORDERS
+          </a>
+
+          <a href="index.html#products" class="action-button primary-button">
+            CONTINUE SHOPPING
+          </a>
+
+        </div>
+      `;
+    }
+
+    renderConfirmation();
+  </script>
+
+</body>
+</html>
+
