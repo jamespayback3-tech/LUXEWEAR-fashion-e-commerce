@@ -1,1 +1,489 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | LUXEWEAR</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 35%),
+        #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .login-header {
+      padding: 25px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .brand {
+      text-decoration: none;
+      color: #d4af37;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .back-home {
+      text-decoration: none;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .back-home:hover {
+      color: #d4af37;
+    }
+
+    .login-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 45px 20px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 450px;
+      background: #111;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .login-icon {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      font-size: 28px;
+    }
+
+    .login-card h1 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .login-subtitle {
+      text-align: center;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ddd;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #333;
+      background: #080808;
+      color: #fff;
+      border-radius: 9px;
+      outline: none;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #d4af37;
+    }
+
+    .password-wrapper {
+      position: relative;
+    }
+
+    .password-wrapper input {
+      padding-right: 65px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: #d4af37;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .login-options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin: 5px 0 25px;
+      font-size: 12px;
+    }
+
+    .remember-me {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #aaa;
+    }
+
+    .remember-me input {
+      accent-color: #d4af37;
+    }
+
+    .forgot-password {
+      color: #d4af37;
+      text-decoration: none;
+    }
+
+    .login-button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #d4af37, #f4d675);
+      color: #080808;
+      border: none;
+      border-radius: 9px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .login-button:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .login-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      color: #777;
+      font-size: 12px;
+      margin: 25px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #333;
+    }
+
+    .register-link {
+      text-align: center;
+      color: #aaa;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .register-link a {
+      color: #d4af37;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(255, 60, 60, 0.1);
+      border: 1px solid rgba(255, 60, 60, 0.4);
+      color: #ff7777;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(50, 200, 100, 0.1);
+      border: 1px solid rgba(50, 200, 100, 0.4);
+      color: #7ee6a5;
+    }
+
+    .login-footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    @media (max-width: 480px) {
+      .login-header {
+        padding: 20px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .login-card {
+        padding: 28px 22px;
+      }
+
+      .login-card h1 {
+        font-size: 25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="login-header">
+    <a href="index.html" class="brand">LUXEWEAR</a>
+    <a href="index.html" class="back-home">← Back to Store</a>
+  </header>
+
+  <main class="login-container">
+    <section class="login-card">
+
+      <div class="login-icon">♛</div>
+
+      <h1>Welcome Back</h1>
+
+      <p class="login-subtitle">
+        Sign in to your LUXEWEAR account and discover your next favorite style.
+      </p>
+
+      <div id="loginMessage" class="message" role="alert"></div>
+
+      <form id="loginForm">
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              minlength="6"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              id="togglePassword"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div class="login-options">
+          <label class="remember-me">
+            <input type="checkbox" id="rememberMe">
+            Remember me
+          </label>
+
+          <a href="#" class="forgot-password" id="forgotPassword">
+            Forgot password?
+          </a>
+        </div>
+
+        <button type="submit" class="login-button" id="loginButton">
+          SIGN IN
+        </button>
+
+      </form>
+
+      <div class="divider">OR</div>
+
+      <p class="register-link">
+        Don't have an account yet?
+        <a href="register.html">Create Account</a>
+      </p>
+
+    </section>
+  </main>
+
+  <footer class="login-footer">
+    © <span id="currentYear"></span> LUXEWEAR. All rights reserved.
+  </footer>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const loginMessage = document.getElementById("loginMessage");
+    const loginButton = document.getElementById("loginButton");
+    const togglePassword = document.getElementById("togglePassword");
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    togglePassword.addEventListener("click", () => {
+      const isPassword = passwordInput.type === "password";
+
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePassword.textContent = isPassword ? "Hide" : "Show";
+    });
+
+    function showMessage(message, type) {
+      loginMessage.textContent = message;
+      loginMessage.className = "message " + type;
+    }
+
+    loginForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const email = emailInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+
+      loginButton.disabled = true;
+      loginButton.textContent = "SIGNING IN...";
+
+      try {
+        /*
+          FRONTEND DEMO ONLY
+
+          This checks user records saved in this browser by register.html.
+          It is not secure authentication. A production website needs a
+          real authentication backend.
+        */
+
+        const storedUsers = JSON.parse(
+          localStorage.getItem("luxewear_users") || "[]"
+        );
+
+        const user = storedUsers.find(account =>
+          account.email &&
+          account.email.toLowerCase() === email &&
+          account.password === password
+        );
+
+        if (!user) {
+          showMessage(
+            "Invalid email or password. If you have not registered yet, create an account first.",
+            "error"
+          );
+
+          loginButton.disabled = false;
+          loginButton.textContent = "SIGN IN";
+          return;
+        }
+
+        const loggedInUser = {
+          id: user.id || Date.now(),
+          name: user.name || user.fullName || "LUXEWEAR Customer",
+          email: user.email,
+          loggedIn: true,
+          loginDate: new Date().toISOString()
+        };
+
+        localStorage.setItem(
+          "luxewear_user",
+          JSON.stringify(loggedInUser)
+        );
+
+        if (document.getElementById("rememberMe").checked) {
+          localStorage.setItem("luxewear_remember_email", email);
+        } else {
+          localStorage.removeItem("luxewear_remember_email");
+        }
+
+        showMessage("Login successful! Redirecting...", "success");
+
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1000);
+
+      } catch (error) {
+        showMessage(
+          "Something went wrong. Please try again.",
+          "error"
+        );
+
+        loginButton.disabled = false;
+        loginButton.textContent = "SIGN IN";
+      }
+    });
+
+    document.getElementById("forgotPassword").addEventListener("click", function(event) {
+      event.preventDefault();
+
+      const email = emailInput.value.trim();
+
+      if (!email) {
+        showMessage(
+          "Enter your email address first. Password recovery is not yet connected.",
+          "error"
+        );
+        emailInput.focus();
+        return;
+      }
+
+      showMessage(
+        "Password recovery is currently a demo feature. A real email recovery system must be connected.",
+        "error"
+      );
+    });
+
+    const rememberedEmail = localStorage.getItem("luxewear_remember_email");
+
+    if (rememberedEmail) {
+      emailInput.value = rememberedEmail;
+      document.getElementById("rememberMe").checked = true;
+    }
+  </script>
+
+</body>
+</html>
+
