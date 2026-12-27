@@ -1,1 +1,688 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>My Profile | LUXEWEAR</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .profile-header {
+      padding: 22px 7%;
+      background: #0b0b0b;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: #d4af37;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .header-links a {
+      color: #ddd;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .header-links a:hover {
+      color: #d4af37;
+    }
+
+    .profile-hero {
+      padding: 55px 7% 35px;
+      background:
+        radial-gradient(circle at top right, rgba(212, 175, 55, 0.12), transparent 40%),
+        #080808;
+    }
+
+    .profile-hero .eyebrow {
+      color: #d4af37;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .profile-hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      margin: 0 0 15px;
+    }
+
+    .profile-hero p {
+      color: #aaa;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    .profile-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 25px 7% 70px;
+    }
+
+    .profile-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .profile-sidebar,
+    .profile-card {
+      background: #111;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .profile-avatar {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d4af37, #f4d675);
+      color: #080808;
+      font-size: 36px;
+      font-weight: bold;
+      border: 3px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .profile-sidebar h2 {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    .profile-sidebar .email {
+      text-align: center;
+      color: #999;
+      font-size: 13px;
+      word-break: break-word;
+      margin-bottom: 22px;
+    }
+
+    .member-badge {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 25px;
+      padding: 8px 14px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #d4af37;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .sidebar-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-links a {
+      display: block;
+      padding: 13px 15px;
+      background: #0a0a0a;
+      border: 1px solid #252525;
+      border-radius: 8px;
+      color: #ddd;
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .sidebar-links a:hover {
+      border-color: #d4af37;
+      color: #d4af37;
+    }
+
+    .profile-card h2 {
+      font-size: 22px;
+      margin: 0 0 10px;
+    }
+
+    .profile-card .description {
+      color: #999;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #ddd;
+      font-size: 13px;
+      margin-bottom: 9px;
+    }
+
+    .form-group input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 14px 15px;
+      background: #080808;
+      border: 1px solid #333;
+      color: #fff;
+      border-radius: 9px;
+      font-size: 14px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    .form-group input:focus {
+      border-color: #d4af37;
+    }
+
+    .form-group input:disabled {
+      color: #888;
+      background: #0c0c0c;
+      cursor: not-allowed;
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .save-button,
+    .cancel-button {
+      padding: 14px 22px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+    }
+
+    .save-button {
+      background: linear-gradient(135deg, #d4af37, #f4d675);
+      color: #080808;
+    }
+
+    .cancel-button {
+      background: #222;
+      color: #ddd;
+      border: 1px solid #333;
+    }
+
+    .save-button:hover,
+    .cancel-button:hover {
+      opacity: 0.9;
+    }
+
+    .message {
+      display: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.success {
+      display: block;
+      color: #7ee6a5;
+      background: rgba(50, 200, 100, 0.1);
+      border: 1px solid rgba(50, 200, 100, 0.3);
+    }
+
+    .message.error {
+      display: block;
+      color: #ff7777;
+      background: rgba(255, 60, 60, 0.1);
+      border: 1px solid rgba(255, 60, 60, 0.3);
+    }
+
+    .account-info {
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #292929;
+      color: #888;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .account-info strong {
+      color: #ddd;
+    }
+
+    .logout-button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 20px;
+      background: rgba(255, 60, 60, 0.08);
+      border: 1px solid rgba(255, 60, 60, 0.3);
+      border-radius: 8px;
+      color: #ff7777;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .logout-button:hover {
+      background: rgba(255, 60, 60, 0.15);
+    }
+
+    .profile-footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      font-size: 12px;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    @media (max-width: 800px) {
+      .profile-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-sidebar {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .profile-header {
+        padding: 20px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .header-links {
+        gap: 12px;
+      }
+
+      .header-links a {
+        font-size: 12px;
+      }
+
+      .profile-hero {
+        padding: 40px 20px 25px;
+      }
+
+      .profile-container {
+        padding: 20px 15px 50px;
+      }
+
+      .profile-card,
+      .profile-sidebar {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="profile-header">
+    <a href="index.html" class="brand">LUXEWEAR</a>
+
+    <nav class="header-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#products">Shop</a>
+      <a href="orders.html">My Orders</a>
+    </nav>
+  </header>
+
+  <section class="profile-hero">
+    <div class="eyebrow">Personal Account</div>
+
+    <h1>My Profile</h1>
+
+    <p>
+      Manage your personal details, account information,
+      and your LUXEWEAR shopping experience.
+    </p>
+  </section>
+
+  <main class="profile-container">
+
+    <div class="profile-layout">
+
+      <aside class="profile-sidebar">
+
+        <div class="profile-avatar" id="profileAvatar">L</div>
+
+        <h2 id="sidebarName">Customer</h2>
+
+        <p class="email" id="sidebarEmail">customer@example.com</p>
+
+        <span class="member-badge">LUXEWEAR MEMBER</span>
+
+        <nav class="sidebar-links">
+          <a href="profile.html">♙ &nbsp; My Profile</a>
+          <a href="orders.html">▣ &nbsp; My Orders</a>
+          <a href="index.html#products">♛ &nbsp; Continue Shopping</a>
+        </nav>
+
+        <button class="logout-button" id="logoutButton">
+          SIGN OUT
+        </button>
+
+      </aside>
+
+      <section class="profile-card">
+
+        <h2>Personal Information</h2>
+
+        <p class="description">
+          Update your profile information below.
+          Your email address is used to identify your demo account.
+        </p>
+
+        <div id="profileMessage" class="message" role="alert"></div>
+
+        <form id="profileForm">
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              minlength="2"
+              maxlength="80"
+              autocomplete="name"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="email"
+              disabled
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="07XXXXXXXX or +2547XXXXXXXX"
+              pattern="^(?:\+?254|0)[17][0-9]{8}$"
+              title="Enter a valid Kenyan phone number"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="profile-actions">
+            <button type="submit" class="save-button" id="saveButton">
+              SAVE CHANGES
+            </button>
+
+            <button type="button" class="cancel-button" id="cancelButton">
+              CANCEL
+            </button>
+          </div>
+
+        </form>
+
+        <div class="account-info">
+          <div>
+            Account Created:
+            <strong id="createdDate">Not available</strong>
+          </div>
+
+          <div>
+            Account Status:
+            <strong>Active Demo Account</strong>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <footer class="profile-footer">
+    © <span id="currentYear"></span> LUXEWEAR. All rights reserved.
+  </footer>
+
+  <script>
+    const profileForm = document.getElementById("profileForm");
+
+    const fullNameInput = document.getElementById("fullName");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+
+    const profileMessage = document.getElementById("profileMessage");
+    const saveButton = document.getElementById("saveButton");
+
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+    let currentUser = null;
+    let originalProfile = {};
+
+    function showMessage(message, type) {
+      profileMessage.textContent = message;
+      profileMessage.className = "message " + type;
+    }
+
+    function getStoredUser() {
+      try {
+        return JSON.parse(
+          localStorage.getItem("luxewear_user") || "null"
+        );
+      } catch (error) {
+        return null;
+      }
+    }
+
+    function loadProfile() {
+      currentUser = getStoredUser();
+
+      if (!currentUser || !currentUser.loggedIn) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      fullNameInput.value =
+        currentUser.name ||
+        currentUser.fullName ||
+        "";
+
+      emailInput.value =
+        currentUser.email ||
+        "";
+
+      phoneInput.value =
+        currentUser.phone ||
+        "";
+
+      document.getElementById("sidebarName").textContent =
+        currentUser.name ||
+        currentUser.fullName ||
+        "LUXEWEAR Customer";
+
+      document.getElementById("sidebarEmail").textContent =
+        currentUser.email ||
+        "";
+
+      const name =
+        currentUser.name ||
+        currentUser.fullName ||
+        "L";
+
+      document.getElementById("profileAvatar").textContent =
+        name.charAt(0).toUpperCase();
+
+      document.getElementById("createdDate").textContent =
+        currentUser.createdAt
+          ? new Date(currentUser.createdAt).toLocaleDateString("en-KE", {
+              day: "numeric",
+              month: "long",
+              year: "numeric"
+            })
+          : "Not available";
+
+      originalProfile = {
+        name: fullNameInput.value,
+        email: emailInput.value,
+        phone: phoneInput.value
+      };
+    }
+
+    profileForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!currentUser || !currentUser.loggedIn) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const updatedName = fullNameInput.value.trim();
+      const updatedPhone = phoneInput.value.trim();
+
+      if (updatedName.length < 2) {
+        showMessage("Please enter your full name.", "error");
+        return;
+      }
+
+      saveButton.disabled = true;
+      saveButton.textContent = "SAVING...";
+
+      try {
+        const storedUsers = JSON.parse(
+          localStorage.getItem("luxewear_users") || "[]"
+        );
+
+        const userIndex = storedUsers.findIndex(user =>
+          user.email &&
+          user.email.toLowerCase() ===
+          currentUser.email.toLowerCase()
+        );
+
+        if (userIndex === -1) {
+          showMessage(
+            "Your registered account was not found in this browser.",
+            "error"
+          );
+
+          saveButton.disabled = false;
+          saveButton.textContent = "SAVE CHANGES";
+          return;
+        }
+
+        storedUsers[userIndex].name = updatedName;
+        storedUsers[userIndex].phone = updatedPhone;
+
+        localStorage.setItem(
+          "luxewear_users",
+          JSON.stringify(storedUsers)
+        );
+
+        currentUser.name = updatedName;
+        currentUser.fullName = updatedName;
+        currentUser.phone = updatedPhone;
+
+        localStorage.setItem(
+          "luxewear_user",
+          JSON.stringify(currentUser)
+        );
+
+        originalProfile = {
+          name: updatedName,
+          email: currentUser.email,
+          phone: updatedPhone
+        };
+
+        document.getElementById("sidebarName").textContent =
+          updatedName;
+
+        document.getElementById("profileAvatar").textContent =
+          updatedName.charAt(0).toUpperCase();
+
+        showMessage(
+          "Your profile has been updated successfully.",
+          "success"
+        );
+
+      } catch (error) {
+        showMessage(
+          "Unable to save your changes. Please try again.",
+          "error"
+        );
+
+      } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = "SAVE CHANGES";
+      }
+    });
+
+    document.getElementById("cancelButton").addEventListener("click", function() {
+      fullNameInput.value = originalProfile.name;
+      emailInput.value = originalProfile.email;
+      phoneInput.value = originalProfile.phone;
+
+      profileMessage.className = "message";
+      profileMessage.textContent = "";
+    });
+
+    document.getElementById("logoutButton").addEventListener("click", function() {
+      const confirmed = confirm(
+        "Are you sure you want to sign out of LUXEWEAR?"
+      );
+
+      if (!confirmed) return;
+
+      localStorage.removeItem("luxewear_user");
+
+      window.location.href = "login.html";
+    });
+
+    loadProfile();
+  </script>
+
+</body>
+</html>
+
